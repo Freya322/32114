@@ -1,0 +1,50 @@
+INTRO_LINES = [
+    "Ты сильнее, чем думаешь!",
+    "Сегодня лучший день, чтобы начать!",
+    "Каждый может изменить свою жизнь — и ты тоже!",
+]
+
+BULLET_LINES = [
+    "Начни прямо сейчас — первый шаг всегда самый трудный.",
+    "Маленький шаг каждый день ведет к большой победе.",
+    "Ошибки — это уроки, а не поражения.",
+    "Твой прогресс начинается там, где заканчиваются оправдания.",
+    "Не жди идеального момента — создай его.",
+]
+
+CTA_LINES = [
+    "Вставай и действуй прямо сейчас!",
+    "Сохрани ролик и поделись с другом, которому нужна мотивация!",
+    "Подпишись, чтобы каждый день становиться сильнее!",
+]
+
+def _smart_split(text: str, max_len=95):
+    # простая разбивка на строки для удобства субтитров
+    words = text.strip().split()
+    lines, cur = [], []
+    for w in words:
+        if sum(len(x) for x in cur) + len(cur) + len(w) > max_len:
+            lines.append(" ".join(cur))
+            cur = [w]
+        else:
+            cur.append(w)
+    if cur: 
+        lines.append(" ".join(cur))
+    return lines
+
+def generate_script(topic: str = "мотивация", style: str = "мотивационный и энергичный", target_seconds: int = 30) -> dict:
+    """
+    Возвращает словарь с полями:
+    
+title
+intro
+bullets (список коротких фраз)
+cta
+full_text (соединённый)
+"""
+title = f"{topic.capitalize()} — твоя энергия сегодня"
+intro = random.choice(INTRO_LINES)
+bullets = random.sample(BULLET_LINES, k=min(3, len(BULLET_LINES)))
+cta = random.choice(CTA_LINES)
+full = " ".join([intro] + bullets + [cta])
+return {"title": title,"intro": intro,"bullets": bullets,"cta": cta,"full_text": full,}
